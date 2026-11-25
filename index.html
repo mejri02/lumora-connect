@@ -2,45 +2,70 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#07080f">
 <title>Lumora</title>
 <style>
+:root{--bg:#07080f;--sf:#0f1226;--sf2:#171c3b;--ln:#262b55;--tx:#eceefa;--mu:#8f96bb;--ac:#8b5cf6;--ac2:#06b6d4;--ok:#6ee7b7;--er:#fca5a5;--wn:#fcd34d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#06070d;color:#eceefa;display:flex;justify-content:center;padding:20px}
-.card{width:100%;max-width:460px;background:#0e1122;border:1px solid #2a3060;border-radius:20px;padding:24px;align-self:flex-start}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-h1{margin:0;font-size:24px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lang{width:auto;margin:0;padding:6px 12px;font-size:14px;font-weight:600;background:#171c3b;border:1px solid #2a3060;border-radius:10px}
-.sub{color:#8f96bb;font-size:13px;margin:0 0 6px}
-label{display:block;margin:14px 0 6px;color:#8f96bb;font-size:14px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3060;background:#171c3b;color:#eceefa;font-size:16px}
-input:focus,select:focus{outline:2px solid #8b5cf6;outline-offset:1px}
+body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 400px at 50% -120px,#1c1550,transparent),var(--bg);color:var(--tx);display:flex;justify-content:center;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:480px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+h1{margin:0;font-size:26px;letter-spacing:.5px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:13px;margin:0 0 14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px}
+label{display:block;margin:14px 0 6px;color:var(--mu);font-size:13px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx);font:inherit;font-size:16px}
+textarea{resize:none}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 input.bad{border-color:#f87171}
-.row{display:flex;gap:8px}
-.row input{flex:1}
-.ghost{width:auto;margin:0;padding:0 16px;font-size:14px;font-weight:600;border:1px solid #2a3060;background:#171c3b;color:#c4b5fd;border-radius:12px}
-button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,#8b5cf6,#06b6d4);cursor:pointer}
+.row{display:flex;gap:8px}.row input{flex:1}
+button{font:inherit;cursor:pointer;color:var(--tx)}
 button:disabled{opacity:.55;cursor:default}
-#msg{margin-top:16px;text-align:center;font-size:15px;min-height:22px}
-#msg.ok{color:#6ee7b7}
-#msg.err{color:#fca5a5}
-.ltr{direction:ltr;text-align:left}
-.hide{display:none}
+.ghost{width:auto;padding:0 14px;font-size:14px;font-weight:600;border:1px solid var(--ln);background:var(--sf2);color:#c4b5fd;border-radius:12px;min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:4px;margin-bottom:4px}
+.seg button{border:0;background:transparent;padding:11px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu)}
+.seg button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+details{margin-top:14px}
+summary{color:#c4b5fd;font-size:14px;cursor:pointer;padding:4px 0}
+.chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--tx);font-size:14px}
+.chk input{width:20px;height:20px;padding:0;accent-color:var(--ac)}
+.acts{display:flex;gap:8px;margin-top:18px}
+.acts .ghost{flex:0 0 28%}
+#send{flex:1;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#send.warn{background:#b45309}
+.res{margin-top:14px;border:1px solid var(--ln);border-radius:14px;padding:6px 12px;background:#0b0e1f}
+.r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14px;line-height:1.4;border-bottom:1px solid #1a1f42}
+.r:last-child{border:0}.r i{font-style:normal;width:18px;flex:none;text-align:center}
+.r.ok i{color:var(--ok)}.r.bad i{color:var(--er)}.r.warn i{color:var(--wn)}.r.info i{color:var(--mu)}
+.r.bad span{color:var(--er)}
+.sum{font-weight:700}
+#msg{margin-top:14px;text-align:center;font-size:15px;min-height:22px}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--er)}
+h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
+.sv{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.sv:first-of-type{border:0}
+.sv b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv small{color:var(--mu);direction:ltr;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv .m{flex:1;min-width:0}
+.sv .ghost{min-height:38px;padding:0 12px;font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;background:var(--sf2);border:1px solid var(--ln);color:#67e8f9;margin-inline-end:6px;vertical-align:middle}
+.ltr{direction:ltr;text-align:left}.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.res{animation:f .2s}@keyframes f{from{opacity:0}}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <div class="card">
 <div class="top"><h1>Lumora</h1><button type="button" id="lang" class="ghost"></button></div>
 <p class="sub" id="sub"></p>
 
-<label id="l-paste"></label>
-<input id="paste" class="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://server/get.php?username=…&password=…">
+<textarea id="paste" rows="2" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
-<label id="l-type"></label>
-<select id="type"><option value="xtream">Xtream Codes</option><option value="m3u">M3U</option><option value="stalker">Stalker</option></select>
+<label id="l-type" style="margin-top:16px"></label>
+<div class="seg" id="seg"><button type="button" data-t="xtream">Xtream</button><button type="button" data-t="stalker">Stalker</button><button type="button" data-t="m3u">M3U</button></div>
 
 <label id="l-name"></label>
 <input id="name" class="ltr" autocomplete="off" maxlength="60">
@@ -52,157 +77,284 @@ button:disabled{opacity:.55;cursor:default}
 <label id="l-user"></label>
 <input id="user" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label id="l-pass"></label>
-<div class="row">
-<input id="pass" type="password" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
-<button type="button" id="eye" class="ghost"></button>
-</div>
+<div class="row"><input id="pass" type="password" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="eye" class="ghost"></button></div>
 <label id="l-fmt"></label>
 <select id="format"><option value="m3u8">m3u8 (HLS)</option><option value="ts">ts</option></select>
 </div>
 
 <div id="gs" class="hide">
 <label>MAC</label>
-<div class="row">
-<input id="mac" class="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00:1A:79:XX:XX:XX">
-<button type="button" id="gen" class="ghost"></button>
-</div>
-<label id="l-proxy"></label>
-<input id="proxy" class="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://my-proxy.workers.dev/">
+<div class="row"><input id="mac" class="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00:1A:79:XX:XX:XX"><button type="button" id="gen" class="ghost"></button></div>
 </div>
 
-<button id="send" type="button"></button>
+<details><summary id="adv"></summary>
+<label id="l-proxy"></label>
+<input id="proxy" class="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://my-proxy.workers.dev/">
+<label class="chk"><input type="checkbox" id="pretest" checked><span id="l-pre"></span></label>
+<label class="chk"><input type="checkbox" id="remember" checked><span id="l-rem"></span></label>
+</details>
+
+<div class="acts"><button type="button" id="test" class="ghost"></button><button type="button" id="send"></button></div>
+<div id="res" class="res hide" aria-live="polite"></div>
 <div id="msg" role="status" aria-live="polite"></div>
 </div>
 
+<div class="card hide" id="savedCard"><h2 id="l-saved"></h2><div id="saved"></div></div>
+</div>
+
 <script>
-var T = {
-  ar: {
-    proxy: 'رابط وسيط Cookie (اختياري)',
-    sub: 'املأ البيانات ثم أرسلها إلى التلفاز.',
-    paste: 'لصق سريع (اختياري)', type: 'نوع المصدر', name: 'الاسم', user: 'اسم المستخدم', pass: 'كلمة المرور',
-    fmt: 'صيغة البث', url: 'رابط الخادم', urlM3u: 'رابط القائمة', urlSt: 'رابط البوابة',
-    show: 'إظهار', hide: 'إخفاء', gen: 'توليد', send: 'إرسال إلى التلفاز', lang: 'English',
-    scan: 'امسح الرمز من التلفاز مجدداً', needUrl: 'أدخل الرابط', badUrl: 'الرابط يجب أن يبدأ بـ http:// أو https://',
-    needUser: 'أدخل اسم المستخدم وكلمة المرور', badMac: 'صيغة MAC غير صحيحة', sending: 'جارٍ الإرسال…',
-    ok: '✔ تم الإرسال، انظر إلى التلفاز', fail: '✖ فشل الإرسال، حاول مجدداً', net: '✖ فشل الاتصال بالإنترنت',
-    filled: 'تم التعرف على الرابط وتعبئة الحقول'
-  },
-  en: {
-    proxy: 'Cookie proxy URL (optional)',
-    sub: 'Fill in the details, then send them to your TV.',
-    paste: 'Quick paste (optional)', type: 'Source type', name: 'Name', user: 'Username', pass: 'Password',
-    fmt: 'Stream format', url: 'Server URL', urlM3u: 'Playlist URL', urlSt: 'Portal URL',
-    show: 'Show', hide: 'Hide', gen: 'Generate', send: 'Send to TV', lang: 'العربية',
-    scan: 'Scan the TV code again', needUrl: 'Enter the URL', badUrl: 'URL must start with http:// or https://',
-    needUser: 'Enter username and password', badMac: 'Invalid MAC address', sending: 'Sending…',
-    ok: '✔ Sent, check your TV', fail: '✖ Failed, try again', net: '✖ Network error',
-    filled: 'Link recognised, fields filled'
-  }
+var PROXY='https://lumoraproxy.vercel.app/api';
+var T={
+ar:{sub:'أضف المصدر، اختبره، ثم أرسله إلى التلفاز.',ph:'لصق سريع: رابط، أو بوابة مع MAC، أو اسم المستخدم وكلمة المرور',type:'نوع المصدر',name:'الاسم',user:'اسم المستخدم',pass:'كلمة المرور',fmt:'صيغة البث',url:'رابط الخادم',urlM3u:'رابط القائمة',urlSt:'رابط البوابة',show:'إظهار',hide:'إخفاء',gen:'توليد',adv:'خيارات إضافية',proxy:'رابط وسيط (اختياري)',pre:'اختبر المصدر قبل الإرسال',rem:'احفظ المصدر على هذا الهاتف',test:'اختبار',send:'إرسال إلى التلفاز',any:'أرسل رغم ذلك',lang:'English',saved:'المصادر المحفوظة',edit:'تعديل',del:'حذف',scan:'امسح الرمز من التلفاز مجدداً',needUrl:'أدخل الرابط',badUrl:'الرابط يجب أن يبدأ بـ http:// أو https://',needUser:'أدخل اسم المستخدم وكلمة المرور',needMac:'أدخل عنوان MAC',badMac:'صيغة MAC غير صحيحة',testing:'جارٍ الاختبار…',sending:'جارٍ الإرسال…',ok:'✔ تم الإرسال، انظر إلى التلفاز',fail:'✖ فشل الإرسال، حاول مجدداً',net:'✖ فشل الاتصال بالإنترنت',filled:'تم التعرف على البيانات وتعبئة الحقول',
+aOk:'تم قبول تسجيل الدخول',aBad:'اسم المستخدم أو كلمة المرور خاطئة',st:'حالة الحساب: {0}',expd:'انتهى الاشتراك في {0}',exp:'ينتهي في {0} (متبقي {1} يوم)',noexp:'بدون تاريخ انتهاء',conn:'الاتصالات: {0} من {1} قيد الاستخدام',trial:'حساب تجريبي',cats:'الفئات: مباشر {0}، أفلام {1}، مسلسلات {2}',nolive:'الدخول ناجح لكن لا توجد قنوات مباشرة',
+hs:'البوابة ردّت وأصدرت رمز الدخول',nohs:'البوابة لم تقبل هذا العنوان أو الـ MAC',prof:'تم قبول الـ MAC',gen2:'مجموعات القنوات: {0}',nogen:'تم قبول الـ MAC لكن لا توجد مجموعات قنوات',
+m3u:'قائمة M3U صالحة',m3uN:'عدد القنوات: {0}',notm3u:'الرابط لا يعيد قائمة M3U',odd:'الخادم أعاد ردًا غير متوقع',h403:'الخادم رفض الوصول ({0})',h404:'العنوان غير موجود ({0})',hN:'خطأ من الخادم ({0})',tmo:'الخادم لم يرد في الوقت المناسب',unr:'تعذر الوصول إلى الخادم. تحقق من العنوان',
+pass_:'نجح الاختبار، المصدر صالح',fail_:'فشل الاختبار. صحّح البيانات أو أرسل رغم ذلك'},
+en:{sub:'Add a source, test it, then send it to your TV.',ph:'Quick paste: a link, portal + MAC, or username / password lines',type:'Source type',name:'Name',user:'Username',pass:'Password',fmt:'Stream format',url:'Server URL',urlM3u:'Playlist URL',urlSt:'Portal URL',show:'Show',hide:'Hide',gen:'Generate',adv:'More options',proxy:'Proxy URL (optional)',pre:'Test the source before sending',rem:'Remember this source on this phone',test:'Test',send:'Send to TV',any:'Send anyway',lang:'العربية',saved:'Saved sources',edit:'Edit',del:'Delete',scan:'Scan the TV code again',needUrl:'Enter the URL',badUrl:'URL must start with http:// or https://',needUser:'Enter username and password',needMac:'Enter the MAC address',badMac:'Invalid MAC address',testing:'Testing…',sending:'Sending…',ok:'✔ Sent, check your TV',fail:'✖ Failed, try again',net:'✖ Network error',filled:'Recognised and filled in',
+aOk:'Login accepted',aBad:'Wrong username or password',st:'Account status: {0}',expd:'Account expired on {0}',exp:'Expires {0} ({1} days left)',noexp:'No expiry date',conn:'Connections: {0} of {1} in use',trial:'Trial account',cats:'Categories: live {0}, movies {1}, series {2}',nolive:'Login works but no live categories were returned',
+hs:'Portal answered and issued a token',nohs:'The portal did not accept this address or MAC',prof:'MAC accepted by the portal',gen2:'Channel groups: {0}',nogen:'MAC accepted but no channel groups returned',
+m3u:'Valid M3U playlist',m3uN:'Channels found: {0}',notm3u:'The link did not return an M3U playlist',odd:'The server returned an unexpected answer',h403:'Server refused access ({0})',h404:'Address not found ({0})',hN:'Server error ({0})',tmo:'The server did not answer in time',unr:'Cannot reach the server. Check the address',
+pass_:'Test passed, source is valid',fail_:'Test failed. Fix the details or send anyway'}
 };
-var $ = function (i) { return document.getElementById(i); };
-var q = new URLSearchParams(location.search);
-var topic = (q.get('t') || '').replace(/[^a-z0-9-]/gi, '');
-var lang = 'ar';
-try { lang = localStorage.getItem('lc.lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'); } catch (e) { }
+var $=function(i){return document.getElementById(i)};
+var topic=(new URLSearchParams(location.search).get('t')||'').replace(/[^a-z0-9-]/gi,'');
+var lang='ar',type='xtream',force=false,busy=false;
+try{lang=localStorage.getItem('lc.lang')||((navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en');var st=localStorage.getItem('lc.type');if(/^(xtream|m3u|stalker)$/.test(st))type=st}catch(e){}
+function tr(k){var a=arguments,s=T[lang][k]||k;for(var i=1;i<a.length;i++)s=s.replace('{'+(i-1)+'}',a[i]);return s}
+function say(x,c){var m=$('msg');m.textContent=x;m.className=c||''}
+function mark(id,b){$(id).classList.toggle('bad',!!b)}
+function enc(s){return encodeURIComponent(s)}
 
-function tr(k) { return T[lang][k]; }
-
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  var map = { sub: 'sub', 'l-paste': 'paste', 'l-type': 'type', 'l-name': 'name', 'l-user': 'user', 'l-pass': 'pass', 'l-fmt': 'fmt', 'l-proxy': 'proxy', gen: 'gen', lang: 'lang' };
-  Object.keys(map).forEach(function (id) { $(id).textContent = tr(map[id]); });
-  if (!$('send').disabled) $('send').textContent = tr('send');
-  $('eye').textContent = $('pass').type === 'password' ? tr('show') : tr('hide');
-  sync();
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ var m={sub:'sub','l-type':'type','l-name':'name','l-user':'user','l-pass':'pass','l-fmt':'fmt','l-proxy':'proxy',gen:'gen',lang:'lang',adv:'adv','l-pre':'pre','l-rem':'rem',test:'test','l-saved':'saved'};
+ Object.keys(m).forEach(function(id){$(id).textContent=tr(m[id])});
+ $('paste').placeholder=tr('ph');
+ if(!busy)$('send').textContent=tr(force?'any':'send');
+ $('eye').textContent=$('pass').type==='password'?tr('show'):tr('hide');
+ sync();renderSaved();
 }
-
-function sync() {
-  var t = $('type').value;
-  $('gx').classList.toggle('hide', t !== 'xtream');
-  $('gs').classList.toggle('hide', t !== 'stalker');
-  $('l-url').textContent = t === 'm3u' ? tr('urlM3u') : t === 'stalker' ? tr('urlSt') : tr('url');
-  try { localStorage.setItem('lc.type', t); } catch (e) { }
+function sync(){
+ [].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.t===type)});
+ $('gx').classList.toggle('hide',type!=='xtream');$('gs').classList.toggle('hide',type!=='stalker');
+ $('l-url').textContent=tr(type==='m3u'?'urlM3u':type==='stalker'?'urlSt':'url');
+ try{localStorage.setItem('lc.type',type)}catch(e){}
 }
+function reset(){force=false;if(!busy)$('send').textContent=tr('send');$('send').classList.remove('warn')}
 
-function say(text, cls) { var m = $('msg'); m.textContent = text; m.className = cls || ''; }
-function mark(id, bad) { $(id).classList.toggle('bad', !!bad); }
-
-function parsePaste(s) {
-  s = s.trim();
-  if (!/^https?:\/\//i.test(s)) return null;
-  var u, user, pass;
-  try { u = new URL(s); } catch (e) { return null; }
-  user = u.searchParams.get('username'); pass = u.searchParams.get('password');
-  if (user !== null && pass !== null && /\/(get|player_api|panel_api)\.php$/i.test(u.pathname)) {
-    return { type: 'xtream', url: u.origin, user: user, pass: pass };
-  }
-  return { type: 'm3u', url: s };
+/* ---------- smart paste ---------- */
+function parsePaste(s){
+ var um=/https?:\/\/[^\s"'<>]+/i.exec(s);if(!um)return null;
+ var link=um[0].replace(/[),.;]+$/,''),u;try{u=new URL(link)}catch(e){return null}
+ var mac=/(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}/i.exec(s);
+ var uu=u.searchParams.get('username'),pp=u.searchParams.get('password');
+ if(uu!==null&&pp!==null&&/\/(get|player_api|panel_api)\.php$/i.test(u.pathname))return{type:'xtream',url:u.origin,user:uu,pass:pp};
+ var us=/user(?:name)?\s*[:=]\s*(\S+)/i.exec(s),ps=/pass(?:word)?\s*[:=]\s*(\S+)/i.exec(s);
+ if(us&&ps)return{type:'xtream',url:u.origin,user:us[1],pass:ps[1]};
+ if(mac||/\/c\/?$|stalker_portal|portal\.php/i.test(u.pathname))return{type:'stalker',url:link,mac:mac?mac[0].toUpperCase().replace(/-/g,':'):''};
+ return{type:'m3u',url:link};
 }
-
-$('paste').addEventListener('input', function () {
-  var d = parsePaste(this.value);
-  if (!d) return;
-  $('type').value = d.type; sync();
-  $('url').value = d.url;
-  if (d.type === 'xtream') { $('user').value = d.user; $('pass').value = d.pass; }
-  say(tr('filled'), 'ok');
-  this.value = '';
+$('paste').addEventListener('input',function(){
+ var d=parsePaste(this.value);if(!d)return;
+ type=d.type;sync();$('url').value=d.url;
+ if(d.user!==undefined){$('user').value=d.user;$('pass').value=d.pass}
+ if(d.mac)$('mac').value=d.mac;
+ say(tr('filled'),'ok');this.value='';reset();
 });
 
-$('type').onchange = sync;
-$('lang').onclick = function () {
-  lang = lang === 'ar' ? 'en' : 'ar';
-  try { localStorage.setItem('lc.lang', lang); } catch (e) { }
-  applyLang();
-};
-$('eye').onclick = function () {
-  var p = $('pass');
-  p.type = p.type === 'password' ? 'text' : 'password';
-  $('eye').textContent = p.type === 'password' ? tr('show') : tr('hide');
-};
-$('gen').onclick = function () {
-  var h = function () { return ('0' + Math.floor(Math.random() * 256).toString(16)).slice(-2).toUpperCase(); };
-  $('mac').value = '00:1A:79:' + [h(), h(), h()].join(':');
-};
+/* ---------- network helpers ---------- */
+function fetchT(u,ms,max){
+ var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
+ return fetch(u,{signal:c.signal,referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){
+  if(!r.ok){var e=new Error('http');e.http=r.status;throw e}
+  if(!max||!r.body||!r.body.getReader)return r.text();
+  var rd=r.body.getReader(),dec=new TextDecoder(),s='';
+  return(function loop(){return rd.read().then(function(x){if(x.done)return s;s+=dec.decode(x.value,{stream:true});if(s.length>max){rd.cancel();return s}return loop()})})();
+ }).then(function(x){clearTimeout(t);return x},function(e){clearTimeout(t);if(e.name==='AbortError'){e=new Error('tmo');e.tmo=1}throw e});
+}
+function get(url,o){
+ o=o||{};
+ var px=o.proxy||PROXY;
+ var direct=!o.cookie&&!(location.protocol==='https:'&&/^http:/i.test(url));
+ function viaProxy(){return fetchT(px+(px.indexOf('?')<0?'?':'&')+'u='+enc(url)+'&c='+enc(o.cookie||'')+'&a='+enc(o.token||''),16000,o.max)}
+ if(!direct)return viaProxy();
+ return fetchT(url,8000,o.max).catch(function(e){if(e.http)throw e;return viaProxy()});
+}
+function J(t){try{return JSON.parse(t)}catch(e){return null}}
+function row(c,k){return[c,tr.apply(null,k instanceof Array?k:[k])]}
+function errRow(e){
+ if(e.http)return row('bad',e.http===401||e.http===403?['h403',e.http]:e.http===404?['h404',e.http]:['hN',e.http]);
+ if(e.tmo)return row('bad','tmo');
+ if(e.rows)return e.rows;
+ return row('bad','unr');
+}
+function fail(k){var e=new Error('x');e.rows=[row('bad',k)];throw e}
 
-$('send').onclick = function () {
-  var btn = $('send');
-  ['url', 'user', 'pass', 'mac', 'proxy'].forEach(function (i) { mark(i, false); });
-  if (!topic) { say(tr('scan'), 'err'); return; }
-  var t = $('type').value;
-  var d = { type: t, name: $('name').value.trim(), url: $('url').value.trim() };
-  if (!d.url) { mark('url', true); say(tr('needUrl'), 'err'); return; }
-  if (!/^https?:\/\/\S+$/i.test(d.url)) { mark('url', true); say(tr('badUrl'), 'err'); return; }
-  if (t === 'xtream') {
-    d.user = $('user').value.trim(); d.pass = $('pass').value; d.format = $('format').value;
-    if (!d.user || !d.pass) { mark('user', !d.user); mark('pass', !d.pass); say(tr('needUser'), 'err'); return; }
-  }
-  if (t === 'stalker') {
-    var mac = $('mac').value.trim().toUpperCase().replace(/-/g, ':');
-    if (/^[0-9A-F]{12}$/.test(mac)) mac = mac.replace(/(..)(?=.)/g, '$1:');
-    if (mac && !/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac)) { mark('mac', true); say(tr('badMac'), 'err'); return; }
-    d.mac = mac;
-    var px = $('proxy').value.trim();
-    if (px) { if (!/^https?:\/\/\S+$/i.test(px)) { mark('proxy', true); say(tr('badUrl'), 'err'); return; } d.proxy = px; }
-  }
-  btn.disabled = true; btn.textContent = tr('sending'); say('');
-  try { localStorage.setItem('lc.name', d.name); } catch (e) { }
-  fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(d), referrerPolicy: 'no-referrer' }).then(function (r) {
-    say(r.ok ? tr('ok') : tr('fail'), r.ok ? 'ok' : 'err');
-    if (r.ok) { $('pass').value = ''; }
-  }, function () { say(tr('net'), 'err'); }).then(function () {
-    btn.disabled = false; btn.textContent = tr('send');
+/* ---------- source tests ---------- */
+function testXtream(d){
+ var b=d.url.replace(/\/+$/,'').replace(/\/(player_api|get|panel_api)\.php.*$/i,'');
+ var api=b+'/player_api.php?username='+enc(d.user)+'&password='+enc(d.pass);
+ var o={proxy:d.proxy};
+ return get(api,o).then(function(t){
+  var j=J(t),u=j&&j.user_info;if(!u)fail('odd');
+  if(String(u.auth)!=='1')fail('aBad');
+  var rows=[row('ok','aOk')];
+  if(u.status&&u.status!=='Active')rows.push(row('bad',['st',u.status]));
+  var ex=parseInt(u.exp_date,10);
+  if(ex>0){var dt=new Date(ex*1000).toISOString().slice(0,10),left=Math.floor((ex*1000-Date.now())/864e5);
+   rows.push(ex*1000<Date.now()?row('bad',['expd',dt]):row(left<7?'warn':'ok',['exp',dt,left]))}
+  else rows.push(row('info','noexp'));
+  if(u.max_connections)rows.push(row('info',['conn',u.active_cons||0,u.max_connections]));
+  if(String(u.is_trial)==='1')rows.push(row('warn','trial'));
+  var n=function(a){return get(api+'&action='+a,o).then(function(x){var l=J(x);return l instanceof Array?l.length:0},function(){return -1})};
+  return Promise.all([n('get_live_categories'),n('get_vod_categories'),n('get_series_categories')]).then(function(c){
+   if(c[0]>=0||c[1]>=0||c[2]>=0){rows.push(row('info',['cats',Math.max(c[0],0),Math.max(c[1],0),Math.max(c[2],0)]));
+    if(c[0]===0)rows.push(row('warn','nolive'))}
+   return rows;
   });
+ });
+}
+function stalkerEps(u){
+ u=u.split('#')[0];if(/\.php(\?|$)/i.test(u))return[u.split('?')[0]];
+ u=u.split('?')[0].replace(/\/+$/,'');var w=/^(.*?)\/c$/i.exec(u);if(w)u=w[1];
+ if(/\/stalker_portal$/i.test(u))return[u+'/server/load.php'];
+ return[u+'/portal.php',u+'/stalker_portal/server/load.php'];
+}
+function testStalker(d){
+ var eps=stalkerEps(d.url),ck='mac='+d.mac+'; stb_lang=en; timezone=Europe/Paris';
+ function call(ep,p,tok){
+  var q=Object.keys(p).map(function(k){return k+'='+enc(p[k])}).join('&');
+  return get(ep+'?'+q+'&JsHttpRequest=1-xml',{cookie:ck,token:tok||'',proxy:d.proxy}).then(function(t){var j=J(t);if(!j||j.js===undefined)throw new Error('nojs');return j.js});
+ }
+ function hs(i){
+  return call(eps[i],{type:'stb',action:'handshake',token:''}).then(function(js){if(!js||!js.token)throw new Error('notoken');return{ep:eps[i],tok:js.token}})
+   .catch(function(e){if(i+1<eps.length&&(e.http===404||e.message==='nojs'||e.message==='notoken'))return hs(i+1);throw e});
+ }
+ return hs(0).then(function(s){
+  var rows=[row('ok','hs')];
+  return call(s.ep,{type:'stb',action:'get_profile',hd:'1',stb_lang:'en',timezone:'Europe/Paris'},s.tok).then(function(){rows.push(row('ok','prof'))},function(){rows.push(row('bad','nohs'))}).then(function(){
+   if(rows[1][0]==='bad')return rows;
+   return call(s.ep,{type:'itv',action:'get_genres'},s.tok).then(function(g){
+    var n=g instanceof Array?g.length:g&&typeof g==='object'?Object.keys(g).length:0;
+    rows.push(n?row('info',['gen2',n]):row('warn','nogen'));return rows;
+   },function(){return rows});
+  });
+ },function(e){if(e.http||e.tmo)throw e;fail('nohs')});
+}
+function testM3u(d){
+ return get(d.url,{proxy:d.proxy,max:1500000}).then(function(t){
+  if(!/^\s*#EXTM3U/i.test(t)&&!/#EXTINF/i.test(t))fail('notm3u');
+  var n=(t.match(/#EXTINF/g)||[]).length;
+  if(!n)fail('notm3u');
+  return[row('ok','m3u'),row('info',['m3uN',n+(t.length>1400000?'+':'')])];
+ });
+}
+var TESTS={xtream:testXtream,stalker:testStalker,m3u:testM3u};
+function render(rows){
+ var ok=rows.every(function(r){return r[0]!=='bad'}),box=$('res');box.textContent='';box.classList.remove('hide');
+ rows.concat([[ok?'ok':'bad',tr(ok?'pass_':'fail_')]]).forEach(function(r,i,a){
+  var e=document.createElement('div'),ic=document.createElement('i'),sp=document.createElement('span');
+  e.className='r '+r[0]+(i===a.length-1?' sum':'');ic.textContent={ok:'✔',bad:'✖',warn:'!',info:'•'}[r[0]];sp.textContent=r[1];
+  e.appendChild(ic);e.appendChild(sp);box.appendChild(e);
+ });
+ return ok;
+}
+function runTest(d){
+ var b=$('res');b.classList.remove('hide');b.textContent=tr('testing');
+ return TESTS[d.type](d).then(render,function(e){return render(errRow(e))});
+}
+
+/* ---------- form ---------- */
+function collect(){
+ ['url','user','pass','mac','proxy'].forEach(function(i){mark(i,false)});
+ var d={type:type,name:$('name').value.trim(),url:$('url').value.trim()};
+ function no(id,k){mark(id,true);say(tr(k),'err');return null}
+ if(!d.url)return no('url','needUrl');
+ if(!/^https?:\/\/\S+$/i.test(d.url))return no('url','badUrl');
+ if(type==='xtream'){
+  d.user=$('user').value.trim();d.pass=$('pass').value;d.format=$('format').value;
+  if(!d.user||!d.pass){mark('user',!d.user);mark('pass',!d.pass);say(tr('needUser'),'err');return null}
+ }
+ if(type==='stalker'){
+  var mac=$('mac').value.trim().toUpperCase().replace(/-/g,':');
+  if(/^[0-9A-F]{12}$/.test(mac))mac=mac.replace(/(..)(?=.)/g,'$1:');
+  if(!mac)return no('mac','needMac');
+  if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac))return no('mac','badMac');
+  d.mac=mac;$('mac').value=mac;
+ }
+ var px=$('proxy').value.trim();
+ if(px){if(!/^https?:\/\/\S+$/i.test(px))return no('proxy','badUrl');d.proxy=px}
+ say('');return d;
+}
+function setBusy(b,label){busy=b;['send','test'].forEach(function(i){$(i).disabled=b});if(label)$('send').textContent=label}
+
+$('test').onclick=function(){
+ var d=collect();if(!d)return;
+ setBusy(true);$('test').textContent=tr('testing');
+ runTest(d).then(function(ok){force=!ok;$('send').classList.toggle('warn',!ok)}).then(function(){setBusy(false);$('test').textContent=tr('test');$('send').textContent=tr(force?'any':'send')});
+};
+$('send').onclick=function(){
+ var d=collect();if(!d)return;
+ if(!topic){say(tr('scan'),'err');return}
+ if(force||!$('pretest').checked){doSend(d);return}
+ setBusy(true,tr('testing'));
+ runTest(d).then(function(ok){
+  if(ok){doSend(d);return}
+  force=true;setBusy(false);$('send').classList.add('warn');$('send').textContent=tr('any');
+ });
+};
+function doSend(d){
+ setBusy(true,tr('sending'));say('');
+ fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(d),referrerPolicy:'no-referrer'}).then(function(r){
+  say(r.ok?tr('ok'):tr('fail'),r.ok?'ok':'err');
+  if(r.ok){if($('remember').checked)save(d);$('pass').value='';force=false;$('send').classList.remove('warn')}
+ },function(){say(tr('net'),'err')}).then(function(){setBusy(false);$('send').textContent=tr(force?'any':'send')});
+}
+
+/* ---------- saved sources ---------- */
+function load(){try{return JSON.parse(localStorage.getItem('lc.saved')||'[]')}catch(e){return[]}}
+function store(a){try{localStorage.setItem('lc.saved',JSON.stringify(a.slice(0,30)))}catch(e){}}
+function key(d){return[d.type,d.url,d.user||'',d.mac||''].join('|')}
+function save(d){var a=load().filter(function(x){return key(x)!==key(d)});a.unshift(d);store(a);renderSaved()}
+function host(u){try{return new URL(u).host}catch(e){return u}}
+function renderSaved(){
+ var a=load(),box=$('saved');box.textContent='';$('savedCard').classList.toggle('hide',!a.length);
+ a.forEach(function(d,i){
+  var r=document.createElement('div');r.className='sv';
+  var m=document.createElement('div');m.className='m';
+  var b=document.createElement('b'),tg=document.createElement('span'),sm=document.createElement('small');
+  tg.className='tag';tg.textContent=d.type;b.appendChild(tg);b.appendChild(document.createTextNode(d.name||host(d.url)));
+  sm.textContent=host(d.url)+(d.user?' · '+d.user:'')+(d.mac?' · '+d.mac:'');
+  m.appendChild(b);m.appendChild(sm);r.appendChild(m);
+  [['edit','e'],['send','s'],['del','x']].forEach(function(p){
+   var bt=document.createElement('button');bt.type='button';bt.className='ghost';bt.textContent=tr(p[0]);bt.dataset.a=p[1];bt.dataset.i=i;r.appendChild(bt);
+  });
+  box.appendChild(r);
+ });
+}
+$('saved').onclick=function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var a=load(),d=a[+b.dataset.i];if(!d)return;
+ if(b.dataset.a==='x'){a.splice(+b.dataset.i,1);store(a);renderSaved();return}
+ if(b.dataset.a==='e'){
+  type=d.type;sync();$('name').value=d.name||'';$('url').value=d.url;$('user').value=d.user||'';$('pass').value=d.pass||'';
+  $('mac').value=d.mac||'';$('proxy').value=d.proxy||'';if(d.format)$('format').value=d.format;reset();scrollTo({top:0,behavior:'smooth'});return;
+ }
+ if(!topic){say(tr('scan'),'err');scrollTo({top:0});return}
+ doSend(d);
 };
 
-try {
-  var st = localStorage.getItem('lc.type');
-  if (st && /^(xtream|m3u|stalker)$/.test(st)) $('type').value = st;
-  $('name').value = localStorage.getItem('lc.name') || '';
-} catch (e) { }
+/* ---------- wiring ---------- */
+$('seg').onclick=function(e){var b=e.target.closest('button');if(!b)return;type=b.dataset.t;sync();reset();$('res').classList.add('hide')};
+$('lang').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lc.lang',lang)}catch(e){}applyLang()};
+$('eye').onclick=function(){var p=$('pass');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?tr('show'):tr('hide')};
+$('gen').onclick=function(){var h=function(){return('0'+Math.floor(Math.random()*256).toString(16)).slice(-2).toUpperCase()};$('mac').value='00:1A:79:'+[h(),h(),h()].join(':');reset()};
+['name','url','user','pass','mac','proxy','format'].forEach(function(i){$(i).addEventListener('input',reset)});
+try{$('name').value=localStorage.getItem('lc.name')||''}catch(e){}
+$('name').addEventListener('change',function(){try{localStorage.setItem('lc.name',this.value.trim())}catch(e){}});
+$('gen').click();
 applyLang();
-if (!topic) say(tr('scan'), 'err');
+if(!topic)say(tr('scan'),'err');
 </script>
 </body>
 </html>
