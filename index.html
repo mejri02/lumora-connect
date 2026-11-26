@@ -54,6 +54,8 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;background:var(--sf2);border:1px solid var(--ln);color:#67e8f9;margin-inline-end:6px;vertical-align:middle}
 .ltr{direction:ltr;text-align:left}.hide{display:none!important}
 @media(prefers-reduced-motion:no-preference){.res{animation:f .2s}@keyframes f{from{opacity:0}}}
+
+#backupCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#backupCard h2{margin:0 0 8px;font-size:20px}#backupCard p{color:var(--mu);line-height:1.6}#backupCard button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:white;font-weight:700;font-size:16px}#backupStatus{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -61,6 +63,7 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 <div class="card">
 <div class="top"><h1>Lumora</h1><button type="button" id="lang" class="ghost"></button></div>
 <p class="sub" id="sub"></p>
+<section id="backupCard" class="card hide"><h2 id="backupTitle">نسخ احتياطي</h2><p id="backupDesc">انقل النسخة الاحتياطية بين الهاتف والتلفاز.</p><input id="backupFile" type="file" accept=".json,application/json" class="hide"><button type="button" id="backupPick" class="ghost hide">اختيار ملف النسخة الاحتياطية</button><button type="button" id="backupAction">تنزيل النسخة الاحتياطية</button><p id="backupStatus" aria-live="polite"></p></section>
 
 <textarea id="paste" rows="2" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 
@@ -355,6 +358,33 @@ $('name').addEventListener('change',function(){try{localStorage.setItem('lc.name
 $('gen').click();
 applyLang();
 if(!topic)say(tr('scan'),'err');
+
+/* ---------- QR backup / restore ---------- */
+var backupMode=(new URLSearchParams(location.search).get('backup')||'').toLowerCase();
+if(backupMode==='export'||backupMode==='import'){
+ $('backupCard').classList.remove('hide');
+ $('backupTitle').textContent=backupMode==='export'?'تنزيل النسخة الاحتياطية':'استعادة نسخة احتياطية';
+ $('backupDesc').textContent=backupMode==='export'?'استقبلنا نسخة Lumora من التلفاز. اضغط لتنزيلها على هاتفك.':'اختر ملف نسخة Lumora الاحتياطية لإرساله إلى التلفاز.';
+ $('backupPick').classList.toggle('hide',backupMode!=='import');
+ $('backupAction').textContent=backupMode==='export'?'تنزيل Backup':'إرسال النسخة إلى التلفاز';
+ $('seg').classList.add('hide'); $('paste').classList.add('hide'); $('test').classList.add('hide'); $('send').classList.add('hide');
+}
+function backupPoll(){
+ fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify({lumoraBackupReady:1}),headers:{'Content-Type':'text/plain'}}).catch(function(){});
+ var parts={},started=Date.now(),url='https://ntfy.sh/'+topic+'/json?poll=1&since='+Math.floor(Date.now()/1000-5);
+ function poll(){ if(Date.now()-started>180000){$('backupStatus').textContent='انتهت مهلة انتظار النسخة. أعد مسح QR من التلفاز.';return;}
+  fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){txt.split('\n').forEach(function(line){if(!line)return;var ev;try{ev=JSON.parse(line)}catch(e){return}var m=ev.message;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(!m||m.lumoraBackup!==1||!m.id||typeof m.data!=='string'||m.total<1||m.total>5000||m.index<0||m.index>=m.total)return;var c=parts[m.id]||(parts[m.id]={total:m.total,items:[],count:0});if(c.total!==m.total||c.items[m.index])return;c.items[m.index]=m.data;c.count++;$('backupStatus').textContent='جارٍ استقبال النسخة… '+c.count+'/'+c.total;if(c.count===c.total){var b64=c.items.join(''),bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var blob=new Blob([bytes],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='lumora-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},30000);$('backupStatus').textContent='تم تجهيز النسخة الاحتياطية وتنزيلها.';started=Infinity;}});if(started!==Infinity)setTimeout(poll,1200)}).catch(function(){setTimeout(poll,2000)});
+ }poll();
+}
+function backupUpload(file){
+ if(!file)return;var reader=new FileReader();reader.onload=function(){var raw=String(reader.result||''),b64;try{var obj=JSON.parse(raw);if(!obj||obj.app!=='lumora'||obj.v!==1||!Array.isArray(obj.sources))throw new Error('invalid');b64=btoa(unescape(encodeURIComponent(raw)))}catch(e){$('backupStatus').textContent='ملف النسخة غير صالح أو ليس من Lumora.';return;}
+ var size=2200,total=Math.ceil(b64.length/size),id=String(Date.now())+Math.random().toString(36).slice(2,7),i=0;$('backupAction').disabled=true;
+ function send(){if(i>=total){$('backupStatus').textContent='تم إرسال النسخة إلى التلفاز. أكّد الاستعادة من شاشة التلفاز.';$('backupAction').disabled=false;return;}var m={lumoraBackup:1,id:id,index:i,total:total,data:b64.slice(i*size,(i+1)*size)};fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}}).then(function(r){if(!r.ok)throw new Error('send');i++;$('backupStatus').textContent='جارٍ الإرسال… '+i+'/'+total;send()}).catch(function(){$('backupStatus').textContent='فشل الإرسال. تحقق من الاتصال وأعد المحاولة.';$('backupAction').disabled=false})}send();};reader.onerror=function(){$('backupStatus').textContent='تعذرت قراءة الملف.'};reader.readAsText(file);
+}
+if(backupMode==='export')backupPoll();
+$('backupPick').onclick=function(){$('backupFile').click()};
+$('backupFile').onchange=function(){var f=this.files&&this.files[0];if(f){$('backupDesc').textContent=f.name; $('backupStatus').textContent='الملف جاهز للإرسال.';$('backupAction').disabled=false}};
+$('backupAction').onclick=function(){if(backupMode==='export'){if(!$('backupStatus').textContent){$('backupStatus').textContent='جارٍ انتظار النسخة القادمة من التلفاز…';} }else{backupUpload($('backupFile').files&&$('backupFile').files[0])}};
 </script>
 </body>
 </html>
