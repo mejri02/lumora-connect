@@ -368,6 +368,11 @@ if(backupMode==='export'||backupMode==='import'){
  $('backupPick').classList.toggle('hide',backupMode!=='import');
  $('backupAction').textContent=backupMode==='export'?'تنزيل Backup':'إرسال النسخة إلى التلفاز';
  $('seg').classList.add('hide'); $('paste').classList.add('hide'); $('test').classList.add('hide'); $('send').classList.add('hide');
+}else{
+ $('backupCard').classList.remove('hide');
+ $('backupTitle').textContent='نسخ احتياطي / استعادة';
+ $('backupDesc').innerHTML='<b>نسخ احتياطي:</b> في التلفاز افتح الإعدادات ← <span dir="ltr">Backup by QR</span> ثم امسح الرمز بكاميرا الهاتف.<br><b>استعادة:</b> في التلفاز افتح الإعدادات ← <span dir="ltr">Restore by QR</span> ثم امسح الرمز.<br>سيفتح هذا الموقع تلقائياً بزر التنزيل أو الاستعادة.';
+ $('backupPick').classList.add('hide'); $('backupAction').classList.add('hide');
 }
 function backupPoll(){
  fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify({lumoraBackupReady:1}),headers:{'Content-Type':'text/plain'}}).catch(function(){});
