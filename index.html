@@ -83,8 +83,6 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 <input id="user" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label id="l-pass"></label>
 <div class="row"><input id="pass" type="password" class="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="eye" class="ghost"></button></div>
-<label id="l-fmt"></label>
-<select id="format"><option value="m3u8">m3u8 (HLS)</option><option value="ts">ts</option></select>
 </div>
 
 <div id="gs" class="hide">
@@ -110,13 +108,13 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 <script>
 var PROXY='https://lumoraproxy.vercel.app/api';
 var T={
-ar:{sub:'أضف المصدر، اختبره، ثم أرسله إلى التلفاز.',ph:'لصق سريع: رابط، أو بوابة مع MAC، أو اسم المستخدم وكلمة المرور',type:'نوع المصدر',name:'الاسم',user:'اسم المستخدم',pass:'كلمة المرور',fmt:'صيغة البث',url:'رابط الخادم',urlM3u:'رابط القائمة',urlSt:'رابط البوابة',show:'إظهار',hide:'إخفاء',gen:'توليد',adv:'خيارات إضافية',proxy:'رابط وسيط (اختياري)',pre:'اختبر المصدر قبل الإرسال',rem:'احفظ المصدر على هذا الهاتف',test:'اختبار',send:'إرسال إلى التلفاز',any:'أرسل رغم ذلك',lang:'English',saved:'المصادر المحفوظة',edit:'تعديل',del:'حذف',scan:'امسح الرمز من التلفاز مجدداً',needUrl:'أدخل الرابط',badUrl:'الرابط يجب أن يبدأ بـ http:// أو https://',needUser:'أدخل اسم المستخدم وكلمة المرور',needMac:'أدخل عنوان MAC',badMac:'صيغة MAC غير صحيحة',testing:'جارٍ الاختبار…',sending:'جارٍ الإرسال…',ok:'✔ تم الإرسال، انظر إلى التلفاز',fail:'✖ فشل الإرسال، حاول مجدداً',net:'✖ فشل الاتصال بالإنترنت',filled:'تم التعرف على البيانات وتعبئة الحقول',
+ar:{sub:'أضف المصدر، اختبره، ثم أرسله إلى التلفاز.',ph:'لصق سريع: رابط، أو بوابة مع MAC، أو اسم المستخدم وكلمة المرور',type:'نوع المصدر',name:'الاسم',user:'اسم المستخدم',pass:'كلمة المرور',url:'رابط الخادم',urlM3u:'رابط القائمة',urlSt:'رابط البوابة',show:'إظهار',hide:'إخفاء',gen:'توليد',adv:'خيارات إضافية',proxy:'رابط وسيط (اختياري)',pre:'اختبر المصدر قبل الإرسال',rem:'احفظ المصدر على هذا الهاتف',test:'اختبار',send:'إرسال إلى التلفاز',any:'أرسل رغم ذلك',lang:'English',saved:'المصادر المحفوظة',edit:'تعديل',del:'حذف',scan:'امسح الرمز من التلفاز مجدداً',needUrl:'أدخل الرابط',badUrl:'الرابط يجب أن يبدأ بـ http:// أو https://',needUser:'أدخل اسم المستخدم وكلمة المرور',needMac:'أدخل عنوان MAC',badMac:'صيغة MAC غير صحيحة',testing:'جارٍ الاختبار…',sending:'جارٍ الإرسال…',ok:'✔ تم الإرسال، انظر إلى التلفاز',fail:'✖ فشل الإرسال، حاول مجدداً',net:'✖ فشل الاتصال بالإنترنت',filled:'تم التعرف على البيانات وتعبئة الحقول',
 aOk:'تم قبول تسجيل الدخول',aBad:'اسم المستخدم أو كلمة المرور خاطئة',st:'حالة الحساب: {0}',expd:'انتهى الاشتراك في {0}',exp:'ينتهي في {0} (متبقي {1} يوم)',noexp:'بدون تاريخ انتهاء',conn:'الاتصالات: {0} من {1} قيد الاستخدام',trial:'حساب تجريبي',cats:'الفئات: مباشر {0}، أفلام {1}، مسلسلات {2}',nolive:'الدخول ناجح لكن لا توجد قنوات مباشرة',
 hs:'البوابة ردّت وأصدرت رمز الدخول',nohs:'البوابة لم تقبل هذا العنوان أو الـ MAC',prof:'تم قبول الـ MAC',gen2:'مجموعات القنوات: {0}',nogen:'تم قبول الـ MAC لكن لا توجد مجموعات قنوات',
 m3u:'قائمة M3U صالحة',m3uN:'عدد القنوات: {0}',notm3u:'الرابط لا يعيد قائمة M3U',odd:'الخادم أعاد ردًا غير متوقع',h403:'الخادم رفض الوصول ({0})',h404:'العنوان غير موجود ({0})',hN:'خطأ من الخادم ({0})',tmo:'الخادم لم يرد في الوقت المناسب',unr:'تعذر الوصول إلى الخادم. تحقق من العنوان',
 pass_:'نجح الاختبار، المصدر صالح',fail_:'فشل الاختبار. صحّح البيانات أو أرسل رغم ذلك',
 wpTitle:'خلفية مخصصة',wpDesc:'أرسل صورة من هاتفك لتكون خلفية التلفاز. تمر الصورة عبر خادم ntfy أثناء الإرسال.',wpPick:'اختيار صورة',wpSend:'إرسال الخلفية إلى التلفاز',wpCompressing:'جارٍ ضغط الصورة…',wpUploading:'جارٍ الإرسال…',wpWaiting:'بانتظار تأكيد التلفاز…',wpReceived:'✔ وصلت إلى التلفاز — أكّدها من شاشة التلفاز',wpRejected:'رفض التلفاز الصورة (كبيرة جداً أو تالفة).',wpTimeout:'لم يصل تأكيد من التلفاز. تأكد أن شاشة رمز الخلفية ما زالت مفتوحة على التلفاز وأعد الإرسال.',wpSendFail:'فشل الإرسال. تحقق من الاتصال وأعد المحاولة.',wpBadFile:'اختر صورة JPG أو PNG.',wpTooBig:'تعذّر ضغط الصورة إلى الحد المسموح.',wpSize:'الحجم: {0} · {1}×{2}',bkUnzip:'تعذر فك ضغط النسخة.'},
-en:{sub:'Add a source, test it, then send it to your TV.',ph:'Quick paste: a link, portal + MAC, or username / password lines',type:'Source type',name:'Name',user:'Username',pass:'Password',fmt:'Stream format',url:'Server URL',urlM3u:'Playlist URL',urlSt:'Portal URL',show:'Show',hide:'Hide',gen:'Generate',adv:'More options',proxy:'Proxy URL (optional)',pre:'Test the source before sending',rem:'Remember this source on this phone',test:'Test',send:'Send to TV',any:'Send anyway',lang:'العربية',saved:'Saved sources',edit:'Edit',del:'Delete',scan:'Scan the TV code again',needUrl:'Enter the URL',badUrl:'URL must start with http:// or https://',needUser:'Enter username and password',needMac:'Enter the MAC address',badMac:'Invalid MAC address',testing:'Testing…',sending:'Sending…',ok:'✔ Sent, check your TV',fail:'✖ Failed, try again',net:'✖ Network error',filled:'Recognised and filled in',
+en:{sub:'Add a source, test it, then send it to your TV.',ph:'Quick paste: a link, portal + MAC, or username / password lines',type:'Source type',name:'Name',user:'Username',pass:'Password',url:'Server URL',urlM3u:'Playlist URL',urlSt:'Portal URL',show:'Show',hide:'Hide',gen:'Generate',adv:'More options',proxy:'Proxy URL (optional)',pre:'Test the source before sending',rem:'Remember this source on this phone',test:'Test',send:'Send to TV',any:'Send anyway',lang:'العربية',saved:'Saved sources',edit:'Edit',del:'Delete',scan:'Scan the TV code again',needUrl:'Enter the URL',badUrl:'URL must start with http:// or https://',needUser:'Enter username and password',needMac:'Enter the MAC address',badMac:'Invalid MAC address',testing:'Testing…',sending:'Sending…',ok:'✔ Sent, check your TV',fail:'✖ Failed, try again',net:'✖ Network error',filled:'Recognised and filled in',
 aOk:'Login accepted',aBad:'Wrong username or password',st:'Account status: {0}',expd:'Account expired on {0}',exp:'Expires {0} ({1} days left)',noexp:'No expiry date',conn:'Connections: {0} of {1} in use',trial:'Trial account',cats:'Categories: live {0}, movies {1}, series {2}',nolive:'Login works but no live categories were returned',
 hs:'Portal answered and issued a token',nohs:'The portal did not accept this address or MAC',prof:'MAC accepted by the portal',gen2:'Channel groups: {0}',nogen:'MAC accepted but no channel groups returned',
 m3u:'Valid M3U playlist',m3uN:'Channels found: {0}',notm3u:'The link did not return an M3U playlist',odd:'The server returned an unexpected answer',h403:'Server refused access ({0})',h404:'Address not found ({0})',hN:'Server error ({0})',tmo:'The server did not answer in time',unr:'Cannot reach the server. Check the address',
@@ -134,7 +132,7 @@ function enc(s){return encodeURIComponent(s)}
 
 function applyLang(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- var m={sub:'sub','l-type':'type','l-name':'name','l-user':'user','l-pass':'pass','l-fmt':'fmt','l-proxy':'proxy',gen:'gen',lang:'lang',adv:'adv','l-pre':'pre','l-rem':'rem',test:'test','l-saved':'saved',wpTitle:'wpTitle',wpDesc:'wpDesc',wpPick:'wpPick',wpSend:'wpSend'};
+ var m={sub:'sub','l-type':'type','l-name':'name','l-user':'user','l-pass':'pass','l-proxy':'proxy',gen:'gen',lang:'lang',adv:'adv','l-pre':'pre','l-rem':'rem',test:'test','l-saved':'saved',wpTitle:'wpTitle',wpDesc:'wpDesc',wpPick:'wpPick',wpSend:'wpSend'};
  Object.keys(m).forEach(function(id){$(id).textContent=tr(m[id])});
  if(typeof wpStatusKey!=='undefined'&&wpStatusKey)$('wpStatus').textContent=tr.apply(null,[wpStatusKey].concat(wpStatusArgs));
  if(typeof wpInfoKey!=='undefined'&&wpInfoKey)$('wpInfo').textContent=tr.apply(null,[wpInfoKey].concat(wpInfoArgs));
@@ -281,7 +279,7 @@ function collect(){
  if(!d.url)return no('url','needUrl');
  if(!/^https?:\/\/\S+$/i.test(d.url))return no('url','badUrl');
  if(type==='xtream'){
-  d.user=$('user').value.trim();d.pass=$('pass').value;d.format=$('format').value;
+  d.user=$('user').value.trim();d.pass=$('pass').value;d.format='auto';
   if(!d.user||!d.pass){mark('user',!d.user);mark('pass',!d.pass);say(tr('needUser'),'err');return null}
  }
  if(type==='stalker'){
@@ -313,6 +311,10 @@ $('send').onclick=function(){
  });
 };
 function doSend(d){
+ /* Format is auto-only: normalize here so saved sources carrying an old
+    'm3u8'/'ts' value (sent straight from the saved list) can never leak
+    a manual format to the TV. */
+ d.format='auto';
  setBusy(true,tr('sending'));say('');
  fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(d),referrerPolicy:'no-referrer'}).then(function(r){
   say(r.ok?tr('ok'):tr('fail'),r.ok?'ok':'err');
@@ -347,7 +349,7 @@ $('saved').onclick=function(ev){
  if(b.dataset.a==='x'){a.splice(+b.dataset.i,1);store(a);renderSaved();return}
  if(b.dataset.a==='e'){
   type=d.type;sync();$('name').value=d.name||'';$('url').value=d.url;$('user').value=d.user||'';$('pass').value=d.pass||'';
-  $('mac').value=d.mac||'';$('proxy').value=d.proxy||'';if(d.format)$('format').value=d.format;reset();scrollTo({top:0,behavior:'smooth'});return;
+  $('mac').value=d.mac||'';$('proxy').value=d.proxy||'';reset();scrollTo({top:0,behavior:'smooth'});return;
  }
  if(!topic){say(tr('scan'),'err');scrollTo({top:0});return}
  doSend(d);
@@ -358,7 +360,7 @@ $('seg').onclick=function(e){var b=e.target.closest('button');if(!b)return;type=
 $('lang').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lc.lang',lang)}catch(e){}applyLang()};
 $('eye').onclick=function(){var p=$('pass');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?tr('show'):tr('hide')};
 $('gen').onclick=function(){var h=function(){return('0'+Math.floor(Math.random()*256).toString(16)).slice(-2).toUpperCase()};$('mac').value='00:1A:79:'+[h(),h(),h()].join(':');reset()};
-['name','url','user','pass','mac','proxy','format'].forEach(function(i){$(i).addEventListener('input',reset)});
+['name','url','user','pass','mac','proxy'].forEach(function(i){$(i).addEventListener('input',reset)});
 try{$('name').value=localStorage.getItem('lc.name')||''}catch(e){}
 $('name').addEventListener('change',function(){try{localStorage.setItem('lc.name',this.value.trim())}catch(e){}});
 $('gen').click();
