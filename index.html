@@ -107,6 +107,11 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 
 <script>
 var PROXY='https://lumoraproxy.vercel.app/api';
+/* Dedicated connect/linking publish server: ntfy.sh rejects publishes
+   made straight from web pages since 2026-12-16, so account, backup and
+   wallpaper sends go through this relay, which re-posts to ntfy
+   server-side. Polls/subscribes below stay direct to ntfy.sh. */
+var RELAY='https://lumora-connect-relay.vercel.app/api/publish?t=';
 var T={
 ar:{sub:'أضف المصدر، اختبره، ثم أرسله إلى التلفاز.',ph:'لصق سريع: رابط، أو بوابة مع MAC، أو اسم المستخدم وكلمة المرور',type:'نوع المصدر',name:'الاسم',user:'اسم المستخدم',pass:'كلمة المرور',url:'رابط الخادم',urlM3u:'رابط القائمة',urlSt:'رابط البوابة',show:'إظهار',hide:'إخفاء',gen:'توليد',adv:'خيارات إضافية',proxy:'رابط وسيط (اختياري)',pre:'اختبر المصدر قبل الإرسال',rem:'احفظ المصدر على هذا الهاتف',test:'اختبار',send:'إرسال إلى التلفاز',any:'أرسل رغم ذلك',lang:'English',saved:'المصادر المحفوظة',edit:'تعديل',del:'حذف',scan:'امسح الرمز من التلفاز مجدداً',needUrl:'أدخل الرابط',badUrl:'الرابط يجب أن يبدأ بـ http:// أو https://',needUser:'أدخل اسم المستخدم وكلمة المرور',needMac:'أدخل عنوان MAC',badMac:'صيغة MAC غير صحيحة',testing:'جارٍ الاختبار…',sending:'جارٍ الإرسال…',ok:'✔ تم الإرسال، انظر إلى التلفاز',fail:'✖ فشل الإرسال، حاول مجدداً',net:'✖ فشل الاتصال بالإنترنت',filled:'تم التعرف على البيانات وتعبئة الحقول',
 aOk:'تم قبول تسجيل الدخول',aBad:'اسم المستخدم أو كلمة المرور خاطئة',st:'حالة الحساب: {0}',expd:'انتهى الاشتراك في {0}',exp:'ينتهي في {0} (متبقي {1} يوم)',noexp:'بدون تاريخ انتهاء',conn:'الاتصالات: {0} من {1} قيد الاستخدام',trial:'حساب تجريبي',cats:'الفئات: مباشر {0}، أفلام {1}، مسلسلات {2}',nolive:'الدخول ناجح لكن لا توجد قنوات مباشرة',
@@ -316,7 +321,7 @@ function doSend(d){
     a manual format to the TV. */
  d.format='auto';
  setBusy(true,tr('sending'));say('');
- fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(d),referrerPolicy:'no-referrer'}).then(function(r){
+ fetch(RELAY+encodeURIComponent(topic),{method:'POST',body:JSON.stringify(d),referrerPolicy:'no-referrer'}).then(function(r){
   say(r.ok?tr('ok'):tr('fail'),r.ok?'ok':'err');
   if(r.ok){if($('remember').checked)save(d);$('pass').value='';force=false;$('send').classList.remove('warn')}
  },function(){say(tr('net'),'err')}).then(function(){setBusy(false);$('send').textContent=tr(force?'any':'send')});
@@ -390,7 +395,7 @@ function downloadBackupBytes(bytes){
  var blob=new Blob([bytes],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='lumora-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},30000);$('backupStatus').textContent='تم تجهيز النسخة الاحتياطية وتنزيلها.';
 }
 function backupPoll(){
- fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify({lumoraBackupReady:1}),headers:{'Content-Type':'text/plain'}}).catch(function(){});
+ fetch(RELAY+encodeURIComponent(topic),{method:'POST',body:JSON.stringify({lumoraBackupReady:1}),headers:{'Content-Type':'text/plain'}}).catch(function(){});
  var parts={},started=Date.now(),url='https://ntfy.sh/'+topic+'/json?poll=1&since='+Math.floor(Date.now()/1000-5);
  function poll(){ if(Date.now()-started>180000){$('backupStatus').textContent='انتهت مهلة انتظار النسخة. أعد مسح QR من التلفاز.';return;}
   fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){txt.split('\n').forEach(function(line){if(!line)return;var ev;try{ev=JSON.parse(line)}catch(e){return}var m=ev.message;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(!m||m.lumoraBackup!==1||!m.id||typeof m.data!=='string'||m.total<1||m.total>5000||m.index<0||m.index>=m.total)return;var c=parts[m.id]||(parts[m.id]={total:m.total,items:[],count:0});if(c.total!==m.total||c.items[m.index])return;c.items[m.index]=m.data;c.count++;$('backupStatus').textContent='جارٍ استقبال النسخة… '+c.count+'/'+c.total;if(c.count===c.total){started=Infinity;var b64=c.items.join(''),bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);if(bytes.length>1&&bytes[0]===0x1f&&bytes[1]===0x8b){gunzipBytes(bytes).then(function(out){downloadBackupBytes(out);},function(){$('backupStatus').textContent=tr('bkUnzip');});}else downloadBackupBytes(bytes);}});if(started!==Infinity)setTimeout(poll,1200)}).catch(function(){setTimeout(poll,2000)});
@@ -399,7 +404,7 @@ function backupPoll(){
 function backupUpload(file){
  if(!file)return;var reader=new FileReader();reader.onload=function(){var raw=String(reader.result||''),b64;try{var obj=JSON.parse(raw);if(!obj||obj.app!=='lumora'||typeof obj.v!=='number'||!(obj.v>=1)||!Array.isArray(obj.sources))throw new Error('invalid');/* any backup version passes: the TV validates it and names a too-new one honestly (v2 exports were rejected here when this required v===1) */b64=btoa(unescape(encodeURIComponent(raw)))}catch(e){$('backupStatus').textContent='ملف النسخة غير صالح أو ليس من Lumora.';return;}
  var size=2200,total=Math.ceil(b64.length/size),id=String(Date.now())+Math.random().toString(36).slice(2,7),i=0;$('backupAction').disabled=true;
- function send(){if(i>=total){$('backupStatus').textContent='تم إرسال النسخة إلى التلفاز. أكّد الاستعادة من شاشة التلفاز.';$('backupAction').disabled=false;return;}var m={lumoraBackup:1,id:id,index:i,total:total,data:b64.slice(i*size,(i+1)*size)};fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}}).then(function(r){if(!r.ok)throw new Error('send');i++;$('backupStatus').textContent='جارٍ الإرسال… '+i+'/'+total;send()}).catch(function(){$('backupStatus').textContent='فشل الإرسال. تحقق من الاتصال وأعد المحاولة.';$('backupAction').disabled=false})}send();};reader.onerror=function(){$('backupStatus').textContent='تعذرت قراءة الملف.'};reader.readAsText(file);
+ function send(){if(i>=total){$('backupStatus').textContent='تم إرسال النسخة إلى التلفاز. أكّد الاستعادة من شاشة التلفاز.';$('backupAction').disabled=false;return;}var m={lumoraBackup:1,id:id,index:i,total:total,data:b64.slice(i*size,(i+1)*size)};fetch(RELAY+encodeURIComponent(topic),{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}}).then(function(r){if(!r.ok)throw new Error('send');i++;$('backupStatus').textContent='جارٍ الإرسال… '+i+'/'+total;send()}).catch(function(){$('backupStatus').textContent='فشل الإرسال. تحقق من الاتصال وأعد المحاولة.';$('backupAction').disabled=false})}send();};reader.onerror=function(){$('backupStatus').textContent='تعذرت قراءة الملف.'};reader.readAsText(file);
 }
 if(backupMode==='export')backupPoll();
 $('backupPick').onclick=function(){$('backupFile').click()};
@@ -470,7 +475,7 @@ $('wpSend').onclick=function(){
  var g=wpGen;
  $('wpSend').disabled=true;$('wpPick').disabled=true;
  wpSayK('wpUploading',[],'');
- fetch('https://ntfy.sh/'+topic,{method:'PUT',body:wpBlob,headers:{'Filename':'lumora-wallpaper.jpg','Title':'lumora-wallpaper','Content-Type':'image/jpeg'},referrerPolicy:'no-referrer'}).then(function(r){
+ fetch(RELAY+encodeURIComponent(topic),{method:'PUT',body:wpBlob,headers:{'Filename':'lumora-wallpaper.jpg','Title':'lumora-wallpaper','Content-Type':'image/jpeg'},referrerPolicy:'no-referrer'}).then(function(r){
   if(!r.ok)throw new Error('http '+r.status);
   return r.json();
  }).then(function(data){
