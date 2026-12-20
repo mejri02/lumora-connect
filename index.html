@@ -56,6 +56,7 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 @media(prefers-reduced-motion:no-preference){.res{animation:f .2s}@keyframes f{from{opacity:0}}}
 
 #backupCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#backupCard h2{margin:0 0 8px;font-size:20px}#backupCard p{color:var(--mu);line-height:1.6}#backupCard button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:white;font-weight:700;font-size:16px}#backupStatus{overflow-wrap:anywhere}
+#extCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#extCard h2{margin:0 0 8px;font-size:20px}#extCard p{color:var(--mu);line-height:1.6}#extCard #extSend{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:16px}#extStatus{overflow-wrap:anywhere}#extStatus.ok{color:var(--ok)}#extStatus.err{color:var(--er)}#extStatus.warn{color:var(--wn)}
 #wallpaperCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#wallpaperCard h2{margin:0 0 8px;font-size:20px}#wallpaperCard p{color:var(--mu);line-height:1.6}#wallpaperCard .ghost{width:100%;margin-top:10px;padding:14px;border-radius:12px;font-size:16px}#wallpaperCard #wpSend{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:16px}#wpPreview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:12px;border:1px solid var(--ln)}#wpInfo,#wpStatus{overflow-wrap:anywhere}#wpStatus.ok{color:var(--ok)}#wpStatus.err{color:var(--er)}
 </style>
 </head>
@@ -64,6 +65,7 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 <div class="card">
 <div class="top"><h1>Lumora</h1><button type="button" id="lang" class="ghost"></button></div>
 <p class="sub" id="sub"></p>
+<section class="card" id="extCard"><h2 id="extTitle"></h2><p id="extDesc"></p><label id="extLabel" for="extUrl"></label><input id="extUrl" class="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/repo.json"><button type="button" id="extSend"></button><p id="extStatus" aria-live="polite"></p></section>
 <section class="card hide" id="wallpaperCard"><h2 id="wpTitle"></h2><p id="wpDesc"></p><input id="wpFile" type="file" accept="image/jpeg,image/png" class="hide"><button type="button" id="wpPick" class="ghost"></button><img id="wpPreview" class="hide" alt=""><p id="wpInfo"></p><button type="button" id="wpSend" disabled></button><p id="wpStatus" aria-live="polite"></p></section>
 <section id="backupCard" class="card hide"><h2 id="backupTitle">نسخ احتياطي</h2><p id="backupDesc">انقل النسخة الاحتياطية بين الهاتف والتلفاز.</p><input id="backupFile" type="file" accept=".json,application/json" class="hide"><button type="button" id="backupPick" class="ghost hide">اختيار ملف النسخة الاحتياطية</button><button type="button" id="backupAction">تنزيل النسخة الاحتياطية</button><p id="backupStatus" aria-live="polite"></p></section>
 
@@ -118,13 +120,13 @@ aOk:'تم قبول تسجيل الدخول',aBad:'اسم المستخدم أو �
 hs:'البوابة ردّت وأصدرت رمز الدخول',nohs:'البوابة لم تقبل هذا العنوان أو الـ MAC',prof:'تم قبول الـ MAC',gen2:'مجموعات القنوات: {0}',nogen:'تم قبول الـ MAC لكن لا توجد مجموعات قنوات',
 m3u:'قائمة M3U صالحة',m3uN:'عدد القنوات: {0}',notm3u:'الرابط لا يعيد قائمة M3U',odd:'الخادم أعاد ردًا غير متوقع',h403:'الخادم رفض الوصول ({0})',h404:'العنوان غير موجود ({0})',hN:'خطأ من الخادم ({0})',tmo:'الخادم لم يرد في الوقت المناسب',unr:'تعذر الوصول إلى الخادم. تحقق من العنوان',
 pass_:'نجح الاختبار، المصدر صالح',fail_:'فشل الاختبار. صحّح البيانات أو أرسل رغم ذلك',
-wpTitle:'خلفية مخصصة',wpDesc:'أرسل صورة من هاتفك لتكون خلفية التلفاز. تمر الصورة عبر خادم ntfy أثناء الإرسال.',wpPick:'اختيار صورة',wpSend:'إرسال الخلفية إلى التلفاز',wpCompressing:'جارٍ ضغط الصورة…',wpUploading:'جارٍ الإرسال…',wpWaiting:'بانتظار تأكيد التلفاز…',wpReceived:'✔ وصلت إلى التلفاز — أكّدها من شاشة التلفاز',wpRejected:'رفض التلفاز الصورة (كبيرة جداً أو تالفة).',wpTimeout:'لم يصل تأكيد من التلفاز. تأكد أن شاشة رمز الخلفية ما زالت مفتوحة على التلفاز وأعد الإرسال.',wpSendFail:'فشل الإرسال. تحقق من الاتصال وأعد المحاولة.',wpBadFile:'اختر صورة JPG أو PNG.',wpTooBig:'تعذّر ضغط الصورة إلى الحد المسموح.',wpSize:'الحجم: {0} · {1}×{2}',bkUnzip:'تعذر فك ضغط النسخة.'},
+wpTitle:'خلفية مخصصة',wpDesc:'أرسل صورة من هاتفك لتكون خلفية التلفاز. تمر الصورة عبر خادم ntfy أثناء الإرسال.',wpPick:'اختيار صورة',wpSend:'إرسال الخلفية إلى التلفاز',wpCompressing:'جارٍ ضغط الصورة…',wpUploading:'جارٍ الإرسال…',wpWaiting:'بانتظار تأكيد التلفاز…',wpReceived:'✔ وصلت إلى التلفاز — أكّدها من شاشة التلفاز',wpRejected:'رفض التلفاز الصورة (كبيرة جداً أو تالفة).',wpTimeout:'لم يصل تأكيد من التلفاز. تأكد أن شاشة رمز الخلفية ما زالت مفتوحة على التلفاز وأعد الإرسال.',wpSendFail:'فشل الإرسال. تحقق من الاتصال وأعد المحاولة.',wpBadFile:'اختر صورة JPG أو PNG.',wpTooBig:'تعذّر ضغط الصورة إلى الحد المسموح.',wpSize:'الحجم: {0} · {1}×{2}',bkUnzip:'تعذر فك ضغط النسخة.',extTitle:'مستودع Extensions',extDesc:'امسح رمز QR من قسم Extensions في ليمورا أندرويد، الصق رابط المستودع هنا، ثم أرسله. لن يُضاف شيء حتى تؤكده على التلفاز، وإضافة المستودع تعرض الإضافات فقط ولا تثبت أو تشغل شيئاً.',extLabel:'رابط المستودع',extSend:'إرسال رابط المستودع إلى التلفاز',extNeed:'الصق رابط المستودع أولاً.',extBad:'رابط المستودع يجب أن يبدأ بـ http:// أو https:// وبدون مسافات.',extHttp:'تم الإرسال. هذا الرابط http غير مشفر، وسيطلب التلفاز تأكيداً إضافياً قبل إضافته.',extOk:'✔ تم إرسال رابط المستودع، أكّده على التلفاز.'},
 en:{sub:'Add a source, test it, then send it to your TV.',ph:'Quick paste: a link, portal + MAC, or username / password lines',type:'Source type',name:'Name',user:'Username',pass:'Password',url:'Server URL',urlM3u:'Playlist URL',urlSt:'Portal URL',show:'Show',hide:'Hide',gen:'Generate',adv:'More options',proxy:'Proxy URL (optional)',pre:'Test the source before sending',rem:'Remember this source on this phone',test:'Test',send:'Send to TV',any:'Send anyway',lang:'العربية',saved:'Saved sources',edit:'Edit',del:'Delete',scan:'Scan the TV code again',needUrl:'Enter the URL',badUrl:'URL must start with http:// or https://',needUser:'Enter username and password',needMac:'Enter the MAC address',badMac:'Invalid MAC address',testing:'Testing…',sending:'Sending…',ok:'✔ Sent, check your TV',fail:'✖ Failed, try again',net:'✖ Network error',filled:'Recognised and filled in',
 aOk:'Login accepted',aBad:'Wrong username or password',st:'Account status: {0}',expd:'Account expired on {0}',exp:'Expires {0} ({1} days left)',noexp:'No expiry date',conn:'Connections: {0} of {1} in use',trial:'Trial account',cats:'Categories: live {0}, movies {1}, series {2}',nolive:'Login works but no live categories were returned',
 hs:'Portal answered and issued a token',nohs:'The portal did not accept this address or MAC',prof:'MAC accepted by the portal',gen2:'Channel groups: {0}',nogen:'MAC accepted but no channel groups returned',
 m3u:'Valid M3U playlist',m3uN:'Channels found: {0}',notm3u:'The link did not return an M3U playlist',odd:'The server returned an unexpected answer',h403:'Server refused access ({0})',h404:'Address not found ({0})',hN:'Server error ({0})',tmo:'The server did not answer in time',unr:'Cannot reach the server. Check the address',
 pass_:'Test passed, source is valid',fail_:'Test failed. Fix the details or send anyway',
-wpTitle:'Custom wallpaper',wpDesc:'Send a photo from your phone as your TV background. The photo passes through the ntfy server while sending.',wpPick:'Choose a photo',wpSend:'Send wallpaper to TV',wpCompressing:'Compressing the image…',wpUploading:'Sending…',wpWaiting:'Waiting for the TV to confirm…',wpReceived:'✔ Received by the TV — confirm it on the TV screen',wpRejected:'The TV rejected the image (too large or corrupt).',wpTimeout:'No confirmation from the TV. Make sure the wallpaper QR screen is still open on the TV and resend.',wpSendFail:'Sending failed. Check the connection and try again.',wpBadFile:'Choose a JPG or PNG photo.',wpTooBig:'Could not compress the image small enough.',wpSize:'Size: {0} · {1}×{2}',bkUnzip:'Could not decompress the backup.'}
+wpTitle:'Custom wallpaper',wpDesc:'Send a photo from your phone as your TV background. The photo passes through the ntfy server while sending.',wpPick:'Choose a photo',wpSend:'Send wallpaper to TV',wpCompressing:'Compressing the image…',wpUploading:'Sending…',wpWaiting:'Waiting for the TV to confirm…',wpReceived:'✔ Received by the TV — confirm it on the TV screen',wpRejected:'The TV rejected the image (too large or corrupt).',wpTimeout:'No confirmation from the TV. Make sure the wallpaper QR screen is still open on the TV and resend.',wpSendFail:'Sending failed. Check the connection and try again.',wpBadFile:'Choose a JPG or PNG photo.',wpTooBig:'Could not compress the image small enough.',wpSize:'Size: {0} · {1}×{2}',bkUnzip:'Could not decompress the backup.',extTitle:'Extensions repository',extDesc:'Scan the QR code from Extensions in Lumora Android, paste the repository link here, then send it. Nothing is added until you confirm it on the TV, and adding a repository only lists extensions; it installs and runs nothing.',extLabel:'Repository link',extSend:'Send repository link to TV',extNeed:'Paste the repository link first.',extBad:'The repository link must start with http:// or https:// and contain no spaces.',extHttp:'Sent. This is an unencrypted http link, and the TV will ask for extra confirmation before adding it.',extOk:'✔ Repository link sent — confirm it on the TV.'}
 };
 var $=function(i){return document.getElementById(i)};
 var topic=(new URLSearchParams(location.search).get('t')||'').replace(/[^a-z0-9-]/gi,'');
@@ -137,7 +139,7 @@ function enc(s){return encodeURIComponent(s)}
 
 function applyLang(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- var m={sub:'sub','l-type':'type','l-name':'name','l-user':'user','l-pass':'pass','l-proxy':'proxy',gen:'gen',lang:'lang',adv:'adv','l-pre':'pre','l-rem':'rem',test:'test','l-saved':'saved',wpTitle:'wpTitle',wpDesc:'wpDesc',wpPick:'wpPick',wpSend:'wpSend'};
+ var m={sub:'sub','l-type':'type','l-name':'name','l-user':'user','l-pass':'pass','l-proxy':'proxy',gen:'gen',lang:'lang',adv:'adv','l-pre':'pre','l-rem':'rem',test:'test','l-saved':'saved',wpTitle:'wpTitle',wpDesc:'wpDesc',wpPick:'wpPick',wpSend:'wpSend',extTitle:'extTitle',extDesc:'extDesc',extLabel:'extLabel',extSend:'extSend'};
  Object.keys(m).forEach(function(id){$(id).textContent=tr(m[id])});
  if(typeof wpStatusKey!=='undefined'&&wpStatusKey)$('wpStatus').textContent=tr.apply(null,[wpStatusKey].concat(wpStatusArgs));
  if(typeof wpInfoKey!=='undefined'&&wpInfoKey)$('wpInfo').textContent=tr.apply(null,[wpInfoKey].concat(wpInfoArgs));
@@ -372,6 +374,28 @@ $('gen').click();
 applyLang();
 if(!topic)say(tr('scan'),'err');
 
+/* ---------- Extensions repository link (Android) ---------- */
+/* The Android Extensions QR uses the same one-session topic as the
+   account QR. Its receiver accepts a plain link or the Connect form's
+   {type:"m3u",url} message, so send that exact compatible shape via
+   the relay; a new type value would be rejected by installed builds.
+   The link is never stored on this phone and is cleared after send. */
+var extMode=(new URLSearchParams(location.search).get('ext')||'')==='1';
+function extSay(x,c){var e=$('extStatus');e.textContent=x;e.className=c||''}
+$('extSend').onclick=function(){
+ if(!topic){extSay(tr('scan'),'err');return}
+ var url=$('extUrl').value.trim();
+ if(/^cloudstreamrepo:\/\//i.test(url))url=url.replace(/^cloudstreamrepo:\/\//i,'').trim();
+ if(!url){extSay(tr('extNeed'),'err');return}
+ if(url.length>2048||/\s/.test(url)||!/^https?:\/\/\S+$/i.test(url)){extSay(tr('extBad'),'err');return}
+ $('extSend').disabled=true;extSay(tr('sending'),'');
+ fetch(RELAY+encodeURIComponent(topic),{method:'POST',body:JSON.stringify({type:'m3u',url:url}),headers:{'Content-Type':'text/plain'},referrerPolicy:'no-referrer'}).then(function(r){
+  if(r.ok){extSay(tr(/^http:\/\//i.test(url)?'extHttp':'extOk'),/^http:\/\//i.test(url)?'warn':'ok');$('extUrl').value=''}
+  else extSay(tr('fail'),'err');
+ },function(){extSay(tr('net'),'err')}).then(function(){$('extSend').disabled=false});
+};
+if(extMode){$('extCard').scrollIntoView();$('extUrl').focus()}
+
 /* ---------- QR backup / restore ---------- */
 var backupMode=(new URLSearchParams(location.search).get('backup')||'').toLowerCase();
 if(backupMode==='export'||backupMode==='import'){
@@ -380,7 +404,7 @@ if(backupMode==='export'||backupMode==='import'){
  $('backupDesc').textContent=backupMode==='export'?'استقبلنا نسخة Lumora من التلفاز. اضغط لتنزيلها على هاتفك.':'اختر ملف نسخة Lumora الاحتياطية لإرساله إلى التلفاز.';
  $('backupPick').classList.toggle('hide',backupMode!=='import');
  $('backupAction').textContent=backupMode==='export'?'تنزيل Backup':'إرسال النسخة إلى التلفاز';
- $('seg').classList.add('hide'); $('paste').classList.add('hide'); $('test').classList.add('hide'); $('send').classList.add('hide');
+ $('extCard').classList.add('hide'); $('seg').classList.add('hide'); $('paste').classList.add('hide'); $('test').classList.add('hide'); $('send').classList.add('hide');
 }else{
  $('backupCard').classList.remove('hide');
  $('backupTitle').textContent='نسخ احتياطي / استعادة';
@@ -508,6 +532,7 @@ function wpAckPoll(g,sinceId){
  poll();
 }
 if(wpMode){
+ $('extCard').classList.add('hide');
  $('wallpaperCard').classList.remove('hide');
  $('wpTitle').textContent=tr('wpTitle');$('wpDesc').textContent=tr('wpDesc');$('wpPick').textContent=tr('wpPick');$('wpSend').textContent=tr('wpSend');
  if(!topic)wpSayK('scan',[],'err');
