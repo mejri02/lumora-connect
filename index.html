@@ -436,15 +436,39 @@ var diagMode=(new URLSearchParams(location.search).get('diag')||'')==='1';
 if(diagMode&&topic){
  $('diagCard').classList.remove('hide');
  var nx2=$('diagCard').nextElementSibling;while(nx2){nx2.classList.add('hide');nx2=nx2.nextElementSibling}$('sub').classList.add('hide');
- var diagReport='';
- fetch('https://ntfy.sh/'+topic+'/raw?poll=1&since=1h',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('fetch');return r.text()}).then(function(txt){
+ var diagReport='',diagFileUrl='';
+ function diagShow(txt){
   diagReport=String(txt||'').trim();
-  if(!diagReport)throw new Error('empty');
+  if(!diagReport||/^You received a file:/.test(diagReport))throw new Error('empty');
   $('diagDesc').textContent='وصل تقرير التشخيص من التلفاز. نزّله أو انسخه وأرسله كما هو؛ لا كلمات سر فيه.';
   var ta=$('diagText');ta.value=diagReport;ta.classList.remove('hide');
   $('diagDownload').classList.remove('hide');$('diagCopy').classList.remove('hide');
+ }
+ /* The TV report is up to ~6000 chars, over ntfy's 4096-byte message
+    limit, so ntfy stores it as a file attachment and the message body
+    becomes only "You received a file: attachment.txt". Fetching /raw
+    therefore downloaded that one line. Read /json instead and fetch
+    the attachment itself; a short report still arrives as message. */
+ fetch('https://ntfy.sh/'+topic+'/json?poll=1&since=3h',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('fetch');return r.text()}).then(function(txt){
+  var ev=null;
+  String(txt||'').split('\n').forEach(function(line){if(!line)return;var e;try{e=JSON.parse(line)}catch(x){return}if(e&&(!e.event||e.event==='message'))ev=e});
+  if(!ev)throw new Error('empty');
+  var att=ev.attachment,url=att&&typeof att.url==='string'?att.url:'';
+  if(/^https:\/\/ntfy\.sh\/file\//.test(url)){
+   diagFileUrl=url;
+   return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('file');return r.text()}).then(diagShow,function(){
+    $('diagDesc').textContent='وصل تقرير التشخيص من التلفاز. اضغط زر التنزيل لفتح ملف التقرير وحفظه ثم أرسله كما هو؛ لا كلمات سر فيه.';
+    $('diagDownload').classList.remove('hide');
+   });
+  }
+  diagShow(ev.message);
  }).catch(function(){$('diagDesc').textContent='تعذر جلب التقرير. قد يكون الرابط انتهى؛ أعد إرساله من التلفاز وامسح الرمز مجدداً.'});
  $('diagDownload').onclick=function(){
+  if(!diagReport&&diagFileUrl){
+   var f=document.createElement('a');f.href=diagFileUrl;f.download='lumora-diagnostic-report.txt';f.target='_blank';f.rel='noopener';document.body.appendChild(f);f.click();f.remove();
+   $('diagStatus').textContent='فُتح ملف التقرير؛ احفظه من المتصفح ثم أرسله.';
+   return;
+  }
   if(!diagReport)return;
   var blob=new Blob([diagReport],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);
   a.href=u;a.download='lumora-diagnostic-report.txt';document.body.appendChild(a);a.click();a.remove();
