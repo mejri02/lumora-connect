@@ -55,7 +55,7 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 .ltr{direction:ltr;text-align:left}.hide{display:none!important}
 @media(prefers-reduced-motion:no-preference){.res{animation:f .2s}@keyframes f{from{opacity:0}}}
 
-#backupCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#backupCard h2{margin:0 0 8px;font-size:20px}#backupCard p{color:var(--mu);line-height:1.6}#backupCard button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:white;font-weight:700;font-size:16px}#backupStatus{overflow-wrap:anywhere}
+#backupCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#backupCard h2{margin:0 0 8px;font-size:20px}#backupCard p{color:var(--mu);line-height:1.6}#backupCard button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:white;font-weight:700;font-size:16px}#backupStatus{overflow-wrap:anywhere}#diagCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#diagCard h2{margin:0 0 8px;font-size:20px}#diagCard p{color:var(--mu);line-height:1.6}#diagCard button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:white;font-weight:700;font-size:16px}#diagText{width:100%;box-sizing:border-box;min-height:300px;direction:ltr;text-align:left;font-family:monospace;font-size:12px}
 #extCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#extCard h2{margin:0 0 8px;font-size:20px}#extCard p{color:var(--mu);line-height:1.6}#extCard #extSend{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:16px}#extStatus{overflow-wrap:anywhere}#extStatus.ok{color:var(--ok)}#extStatus.err{color:var(--er)}#extStatus.warn{color:var(--wn)}
 #wallpaperCard{margin:14px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}#wallpaperCard h2{margin:0 0 8px;font-size:20px}#wallpaperCard p{color:var(--mu);line-height:1.6}#wallpaperCard .ghost{width:100%;margin-top:10px;padding:14px;border-radius:12px;font-size:16px}#wallpaperCard #wpSend{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:16px}#wpPreview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:12px;border:1px solid var(--ln)}#wpInfo,#wpStatus{overflow-wrap:anywhere}#wpStatus.ok{color:var(--ok)}#wpStatus.err{color:var(--er)}
 </style>
@@ -65,6 +65,7 @@ h2{margin:0 0 6px;font-size:15px;color:var(--mu);font-weight:600}
 <div class="card">
 <div class="top"><h1>Lumora</h1><button type="button" id="lang" class="ghost"></button></div>
 <p class="sub" id="sub"></p>
+<section id="diagCard" class="card hide"><h2>تقرير التشخيص</h2><p id="diagDesc">جارٍ جلب التقرير من التلفاز…</p><textarea id="diagText" readonly class="hide"></textarea><button type="button" id="diagDownload" class="hide">تنزيل التقرير</button><button type="button" id="diagCopy" class="hide">نسخ التقرير</button><p id="diagStatus" aria-live="polite"></p></section>
 <section class="card" id="extCard"><h2 id="extTitle"></h2><p id="extDesc"></p><label id="extLabel" for="extUrl"></label><input id="extUrl" class="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/repo.json"><button type="button" id="extSend"></button><p id="extStatus" aria-live="polite"></p></section>
 <section class="card hide" id="wallpaperCard"><h2 id="wpTitle"></h2><p id="wpDesc"></p><input id="wpFile" type="file" accept="image/jpeg,image/png" class="hide"><button type="button" id="wpPick" class="ghost"></button><img id="wpPreview" class="hide" alt=""><p id="wpInfo"></p><button type="button" id="wpSend" disabled></button><p id="wpStatus" aria-live="polite"></p></section>
 <section id="backupCard" class="card hide"><h2 id="backupTitle">نسخ احتياطي</h2><p id="backupDesc">انقل النسخة الاحتياطية بين الهاتف والتلفاز.</p><input id="backupFile" type="file" accept=".json,application/json" class="hide"><button type="button" id="backupPick" class="ghost hide">اختيار ملف النسخة الاحتياطية</button><button type="button" id="backupAction">تنزيل النسخة الاحتياطية</button><p id="backupStatus" aria-live="polite"></p></section>
@@ -430,6 +431,34 @@ function backupUpload(file){
  var size=2200,total=Math.ceil(b64.length/size),id=String(Date.now())+Math.random().toString(36).slice(2,7),i=0;$('backupAction').disabled=true;
  function send(){if(i>=total){$('backupStatus').textContent='تم إرسال النسخة إلى التلفاز. أكّد الاستعادة من شاشة التلفاز.';$('backupAction').disabled=false;return;}var m={lumoraBackup:1,id:id,index:i,total:total,data:b64.slice(i*size,(i+1)*size)};fetch(RELAY+encodeURIComponent(topic),{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}}).then(function(r){if(!r.ok)throw new Error('send');i++;$('backupStatus').textContent='جارٍ الإرسال… '+i+'/'+total;send()}).catch(function(){$('backupStatus').textContent='فشل الإرسال. تحقق من الاتصال وأعد المحاولة.';$('backupAction').disabled=false})}send();};reader.onerror=function(){$('backupStatus').textContent='تعذرت قراءة الملف.'};reader.readAsText(file);
 }
+/* ---------- diagnostic report download (?diag=1&t=topic) ---------- */
+var diagMode=(new URLSearchParams(location.search).get('diag')||'')==='1';
+if(diagMode&&topic){
+ $('diagCard').classList.remove('hide');
+ var nx2=$('diagCard').nextElementSibling;while(nx2){nx2.classList.add('hide');nx2=nx2.nextElementSibling}$('sub').classList.add('hide');
+ var diagReport='';
+ fetch('https://ntfy.sh/'+topic+'/raw?poll=1&since=1h',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('fetch');return r.text()}).then(function(txt){
+  diagReport=String(txt||'').trim();
+  if(!diagReport)throw new Error('empty');
+  $('diagDesc').textContent='وصل تقرير التشخيص من التلفاز. نزّله أو انسخه وأرسله كما هو؛ لا كلمات سر فيه.';
+  var ta=$('diagText');ta.value=diagReport;ta.classList.remove('hide');
+  $('diagDownload').classList.remove('hide');$('diagCopy').classList.remove('hide');
+ }).catch(function(){$('diagDesc').textContent='تعذر جلب التقرير. قد يكون الرابط انتهى؛ أعد إرساله من التلفاز وامسح الرمز مجدداً.'});
+ $('diagDownload').onclick=function(){
+  if(!diagReport)return;
+  var blob=new Blob([diagReport],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download='lumora-diagnostic-report.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},30000);
+  $('diagStatus').textContent='تم تنزيل التقرير.';
+ };
+ $('diagCopy').onclick=function(){
+  if(!diagReport)return;
+  var done=function(){$('diagStatus').textContent='تم نسخ التقرير.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(diagReport).then(done,function(){$('diagText').select();document.execCommand('copy');done()})}
+  else{$('diagText').select();document.execCommand('copy');done()}
+ };
+}
+
 if(backupMode==='export')backupPoll();
 $('backupPick').onclick=function(){$('backupFile').click()};
 $('backupFile').onchange=function(){var f=this.files&&this.files[0];if(f){$('backupDesc').textContent=f.name; $('backupStatus').textContent='الملف جاهز للإرسال.';$('backupAction').disabled=false}};
